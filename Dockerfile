@@ -1,4 +1,4 @@
-FROM fedora:25 as builder
+FROM fedora:25@sha256:322cb01bbca26972c98051bacd3ab8555cec059496d64d35ee78b15de9ea0d06 as builder
 
 # https://docs.docker.com/develop/develop-images/dockerfile_best-practices/#sort-multi-line-arguments
 RUN dnf install -y \
@@ -48,7 +48,7 @@ RUN set -o pipefail && curl -L https://github.com/lz4/lz4/archive/v1.9.1.tar.gz 
 COPY . /_src/pinba2
 RUN /_src/pinba2/docker/build-from-source.sh
 
-FROM fedora:25
+FROM fedora:25@sha256:322cb01bbca26972c98051bacd3ab8555cec059496d64d35ee78b15de9ea0d06
 MAINTAINER Anton Povarov "anton.povarov@gmail.com"
 
 RUN dnf install -y \
